@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Método Sustenta — Anti-Efeito Sanfona Pós-Mounjaro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1a2e1f;
+    --sage:#5b7553;
+    --sage-light:#8ba888;
+    --cream:#f4f1e8;
+    --cream-deep:#e8e2d2;
+    --clay:#d98b5f;
+    --clay-deep:#c4703f;
+    --leaf:#3f5e3a;
+    --shadow:rgba(26,46,31,.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Outfit',sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:'Fraunces',serif;line-height:1.05;font-weight:900}
+
+  /* HERO */
+  .hero{
+    position:relative;
+    padding:120px 0 100px;
+    background:
+      radial-gradient(circle at 80% 20%, rgba(139,168,136,.35), transparent 45%),
+      radial-gradient(circle at 10% 90%, rgba(217,139,95,.18), transparent 40%),
+      var(--cream);
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='2' cy='2' r='1' fill='%235b7553' opacity='.1'/%3E%3C/svg%3E");
+    pointer-events:none;
+  }
+  .badge{
+    display:inline-block;
+    font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--leaf);font-weight:600;
+    border:1px solid var(--sage-light);
+    border-radius:40px;padding:8px 18px;margin-bottom:28px;
+    background:rgba(255,255,255,.5);
+    opacity:0;animation:rise .8s .1s forwards;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem,6vw,5rem);
+    max-width:14ch;margin-bottom:24px;
+    opacity:0;animation:rise .8s .25s forwards;
+  }
+  .hero h1 em{font-style:italic;color:var(--clay-deep)}
+  .hero p.lead{
+    font-size:clamp(1.05rem,2vw,1.35rem);
+    max-width:48ch;color:var(--sage);margin-bottom:40px;
+    opacity:0;animation:rise .8s .4s forwards;
+  }
+  .cta{
+    display:inline-block;
+    background:var(--leaf);color:var(--cream);
+    font-weight:600;font-size:1.05rem;
+    padding:18px 40px;border-radius:50px;
+    text-decoration:none;
+    box-shadow:0 12px 30px rgba(63,94,58,.3);
+    transition:transform .25s, box-shadow .25s;
+    opacity:0;animation:rise .8s .55s forwards;
+  }
+  .cta:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(63,94,58,.4)}
+  .cta.alt{background:var(--clay);box-shadow:0 12px 30px rgba(196,112,63,.3)}
+  .cta.alt:hover{box-shadow:0 18px 40px rgba(196,112,63,.4)}
+  .hero-note{
+    display:block;margin-top:16px;font-size:.85rem;color:var(--sage-light);
+    opacity:0;animation:rise .8s .7s forwards;
+  }
+
+  @keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+  /* PROBLEM */
+  .problem{padding:90px 0;background:var(--cream-deep)}
+  .problem h2{font-size:clamp(2rem,4vw,3rem);max-width:18ch;margin-bottom:20px}
+  .problem .sub{color:var(--sage);max-width:55ch;font-size:1.1rem;margin-bottom:50px}
+  .pain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+  .pain{
+    background:var(--cream);border-radius:20px;padding:28px;
+    border:1px solid rgba(91,117,83,.15);
+  }
+  .pain .ic{font-size:1.8rem;margin-bottom:12px;display:block}
+  .pain h3{font-size:1.2rem;margin-bottom:8px}
+  .pain p{font-size:.95rem;color:var(--sage)}
+
+  /* STEPS */
+  .steps{padding:100px 0}
+  .steps .head{text-align:center;margin-bottom:70px}
+  .steps h2{font-size:clamp(2.2rem,5vw,3.4rem);margin-bottom:16px}
+  .steps h2 em{font-style:italic;color:var(--clay-deep)}
+  .steps .head p{color:var(--sage);font-size:1.1rem;max-width:50ch;margin:0 auto}
+  .step{
+    display:grid;grid-template-columns:90px 1fr;gap:32px;
+    align-items:start;padding:36px 0;
+    border-top:1px solid rgba(91,117,83,.2);
+  }
+  .step:last-child{border-bottom:1px solid rgba(91,117,83,.2)}
+  .step .num{
+    font-family:'Fraunces',serif;font-weight:900;
+    font-size:3.2rem;color:var(--sage-light);line-height:1;
+  }
+  .step h3{font-size:1.5rem;margin-bottom:10px}
+  .step p{color:var(--sage);max-width:60ch}
+  .step ul{margin-top:12px;list-style:none}
+  .step li{position:relative;padding-left:24px;color:var(--ink);margin-bottom:6px;font-size:.97rem}
+  .step li::before{content:"✓";position:absolute;left:0;color:var(--clay-deep);font-weight:700}
+  @media(max-width:600px){
+    .step{grid-template-columns:60px 1fr;gap:18px}
+    .step .num{font-size:2.2rem}
+  }
+
+  /* PROOF */
+  .proof{padding:90px 0;background:var(--leaf);color:var(--cream)}
+  .proof h2{color:var(--cream);font-size:clamp(2rem,4vw,3rem);text-align:center;margin-bottom:60px}
+  .quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+  .quote{background:rgba(255,255,255,.08);border-radius:20px;padding:30px;backdrop-filter:blur(4px)}
+  .quote p{font-size:1.05rem;font-style:italic;margin-bottom:18px}
+  .quote .who{font-size:.85rem;color:var(--sage-light);font-weight:600;letter-spacing:.05em}
+
+  /* CTA FINAL */
+  .final{
+    padding:110px 0;text-align:center;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(217,139,95,.25), transparent 50%),
+      var(--cream);
+  }
+  .final h2{font-size:clamp(2.2rem,5vw,3.6rem);max-width:18ch;margin:0 auto 24px}
+  .final p{color:var(--sage);font-size:1.15rem;max-width:46ch;margin:0 auto 40px}
+
+  /* DISCLAIMER */
+  .disclaimer{padding:40px 0;background:var(--cream-deep)}
+  .disclaimer p{font-size:.8rem;color:var(--sage);max-width:80ch;margin:0 auto;text-align:center;line-height:1.5}
+  footer{padding:30px 0;text-align:center;font-size:.8rem;color:var(--sage-light);background:var(--cream-deep)}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="badge">Pós-Mounjaro · Manutenção real</span>
+    <h1>Você emagreceu. Agora vamos <em>manter</em> — sem o efeito sanfona.</h1>
+    <p class="lead">Um passo a passo de hábitos sustentáveis para estabilizar o peso depois do tratamento, construindo metabolismo, músculo e rotina que não dependem do remédio para sempre.</p>
+    <a href="#passos" class="cta">Ver o passo a passo →</a>
+    <span class="hero-note">Conteúdo educativo · não substitui acompanhamento médico</span>
+  </div>
+</section>
+
+<section class="problem">
+  <div class="wrap">
+    <h2>Por que o peso volta depois do Mounjaro?</h2>
+    <p class="sub">O reganho não é "falta de força de vontade". É fisiologia — e por isso precisa de estratégia, não de culpa.</p>
+    <div class="pain-grid">
+      <div class="pain"><span class="ic">🍽️</span><h3>O apetite volta</h3><p>Sem o medicamento, a fome e a saciedade mudam. Sem preparo, as porções disparam de novo.</p></div>
+      <div class="pain"><span class="ic">💪</span><h3>Perda de massa magra</h3><p>Parte do peso perdido pode ter sido músculo, o que desacelera o metabolismo.</p></div>
+      <div class="pain"><span class="ic">📉</span><h3>Adaptação metabólica</h3><p>O corpo gasta menos energia após emagrecer — e tenta recuperar o peso anterior.</p></div>
+      <div class="pain"><span class="ic">🔁</span><h3>Hábitos não consolidados</h3><p>Se a rotina não mudou de verdade, o velho padrão retorna junto com os quilos.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="steps" id="passos">
+  <div class="wrap">
+    <div class="head">
+      <h2>O passo a passo <em>anti-sanfona</em></h2>
+      <p>Cinco etapas para transformar o resultado do tratamento em algo que se sustenta sozinho.</p>
+    </div>
+
+    <div class="step">
+      <div class="num">01</div>
+      <div>
+        <h3>Faça o desmame com seu médico</h3>
+        <p>A saída do medicamento deve ser planejada, não abrupta. Converse sobre redução gradual e o que esperar do apetite.</p>
+        <ul>
+          <li>Agende retorno antes de encerrar o tratamento</li>
+          <li>Monitore peso semanalmente sem obsessão</li>
+          <li>Tenha um plano para os primeiros 90 dias</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">02</div>
+      <div>
+        <h3>Priorize proteína em todas as refeições</h3>
+        <p>Proteína preserva massa muscular, aumenta a saciedade e ajuda a controlar a fome que retorna.</p>
+        <ul>
+          <li>Inclua uma fonte de proteína em cada prato</li>
+          <li>Distribua ao longo do dia, não tudo à noite</li>
+          <li>Combine com fibras (legumes, verduras) para saciar mais</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">03</div>
+      <div>
+        <h3>Construa músculo com treino de força</h3>
+        <p>Músculo é o seu "motor metabólico". Treinar força é a forma mais eficaz de evitar a desaceleração do metabolismo.</p>
+        <ul>
+          <li>2 a 4 sessões de musculação por semana</li>
+          <li>Progrida a carga aos poucos</li>
+          <li>Adicione caminhadas diárias para gasto extra</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">04</div>
+      <div>
+        <h3>Reaprenda saciedade e porções</h3>
+        <p>Sem o efeito do remédio, é hora de treinar os sinais do corpo de novo — comer com atenção, não no automático.</p>
+        <ul>
+          <li>Coma devagar, sem telas</li>
+          <li>Use pratos menores e sirva uma vez</li>
+          <li>Pause no meio da refeição e cheque a fome</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">05</div>
+      <div>
+        <h3>Cuide de sono, estresse e consistência</h3>
+        <p>Sono ruim e estresse alto aumentam a fome e o reganho. A manutenção vive de constância, não de perfeição.</p>
+        <ul>
+          <li>7 a 9 horas de sono regular</li>
+          <li>Gerencie estresse (respiração, pausas, lazer)</li>
+          <li>Foque no progresso de meses, não de dias</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="proof">
+  <div class="wrap">
+    <h2>Manutenção é um sistema — não sorte</h2>
+    <div class="quotes">
+      <div class="quote"><p>"Achei que ia engordar tudo de novo. O foco em proteína e musculação mudou o jogo pra mim."</p><span class="who">— Depoimento ilustrativo</span></div>
+      <div class="quote"><p>"O segredo foi tratar o pós-tratamento como uma nova fase, com plano. Não foi vontade, foi método."</p><span class="who">— Depoimento ilustrativo</span></div>
+      <div class="quote"><p>"Parei de pesar todo dia e comecei a treinar. Hoje meu peso é estável há meses."</p><span class="who">— Depoimento ilustrativo</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Pronta para manter o resultado de verdade?</h2>
+    <p>Receba o guia completo do método anti-sanfona com cardápios, plano de treino e checklist dos 90 dias.</p>
+    <a href="#" class="cta alt">Quero o guia completo →</a>
+    <span class="hero-note" style="opacity:1;animation:none">Sem spam · cancele quando quiser</span>
+  </div>
+</section>
+
+<section class="disclaimer">
+  <div class="wrap">
+    <p><strong>Aviso importante:</strong> Mounjaro (tirzepatida) é um medicamento de prescrição. Este conteúdo é educativo e não substitui orientação médica, nutricional ou de educação física individualizada. Resultados variam de pessoa para pessoa e não há garantia de manutenção de peso. Não inicie, ajuste ou interrompa qualquer tratamento sem acompanhamento profissional. Depoimentos são ilustrativos.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Método Sustenta · Todos os direitos reservados</div>
+</footer>
+
+</body>
+</html>
